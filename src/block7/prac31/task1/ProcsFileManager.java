@@ -11,9 +11,6 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/**
- * Утилита чтения и записи таблицы микропроцессоров в файл PROCS.TXT.
- */
 public class ProcsFileManager {
 
     public static void loadIntoTree(String filePath, TwoThreeTree tree) throws IOException {

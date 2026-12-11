@@ -3,10 +3,6 @@ package block7.prac32.task1;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Практическая работа № 32. Задание 1.
- * Тестирование генерации перестановок алгоритмом Джонсона–Троттера.
- */
 public class Task1Tester {
     public static void main(String[] args) {
         int n = 3;
@@ -17,7 +13,6 @@ public class Task1Tester {
             System.out.println((i + 1) + ": " + Arrays.toString(perms.get(i)));
         }
 
-        // Проверка количества перестановок для N = 4 (должно быть 4! = 24)
         List<int[]> perms4 = JohnsonTrotter.generate(4);
         System.out.println("всего: " + perms4.size());
     }

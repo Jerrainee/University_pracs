@@ -1,10 +1,5 @@
 package block7.prac31.task1;
 
-/**
- * Запись о микропроцессоре из входного файла PROCS.TXT.
- * Формат строки:
- * ключ, название, тактовая частота (ГГц), кеш (Кб), шина (ГГц), SPECint, SPECfp
- */
 public class ProcessorRecord {
     public int key;
     public String name;
@@ -25,9 +20,6 @@ public class ProcessorRecord {
         this.specFp = specFp;
     }
 
-    /**
-     * Разбирает строку из файла PROCS.TXT в объект ProcessorRecord.
-     */
     public static ProcessorRecord fromCsvLine(String line) {
         String[] parts = line.split(",");
         int key = Integer.parseInt(parts[0].trim());
@@ -40,9 +32,6 @@ public class ProcessorRecord {
         return new ProcessorRecord(key, name, clockFreq, cacheSize, busFreq, specInt, specFp);
     }
 
-    /**
-     * Форматирует запись обратно для сохранения в файл PROCS.TXT.
-     */
     public String toCsvLine() {
         return key + ", " + name + ", " + clockFreq + ", " + cacheSize + ", "
                 + busFreq + ", " + specInt + ", " + specFp;

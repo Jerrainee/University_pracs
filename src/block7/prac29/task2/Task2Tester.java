@@ -3,10 +3,6 @@ package block7.prac29.task2;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
-/**
- * Практическая работа № 29.
- * Тестирование алгоритма Флойда–Уоршелла с использованием Scanner и PrintWriter.
- */
 public class Task2Tester {
     public static void main(String[] args) {
         String sampleInput =

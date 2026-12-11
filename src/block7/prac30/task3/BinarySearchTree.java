@@ -2,29 +2,6 @@ package block7.prac30.task3;
 
 import java.util.Stack;
 
-/**
- * Практическая работа № 30 (часть 2). Задание 3.
- * Бинарное поисковое дерево (BST — Binary Search Tree), переписанное с Си на Java.
- *
- * ДЛЯ ЗАЩИТЫ:
- * Свойства BST для каждого узла X:
- * 1. Все значения в левом поддереве СТРОГО МЕНЬШЕ значения X (left < X).
- * 2. Все значения в правом поддереве СТРОГО БОЛЬШЕ значения X (right > X).
- * 3. Симметричный обход (in-order: левое -> узел -> правое) выводит все элементы
- *    в строго отсортированном по возрастанию порядке.
- *
- * Сложность операций (поиска, вставки, удаления):
- * - В сбалансированном дереве: O(log N).
- * - В вырожденном дереве (если вставлять уже отсортированные числа): O(N),
- *   поскольку дерево вытягивается в линейный связный список.
- *
- * Три случая удаления узла Z:
- * а) У Z нет правого потомка (z.right == null): заменяем Z на его левое поддерево z.left.
- * б) У правого потомка Y = z.right нет левого потомка (y.left == null): ставим Y на место Z,
- *    передавая ему левое поддерево Z (y.left = z.left).
- * в) Общий случай (два потомка и у правого потомка есть левый): ищем преемника (successor) —
- *    самый левый (наименьший) узел X в правом поддереве Z, и ставим X на место Z.
- */
 public class BinarySearchTree {
 
     public static class Node {
@@ -45,10 +22,6 @@ public class BinarySearchTree {
         this.count = 0;
     }
 
-    /**
-     * Поиск узла в дереве (листинг 3).
-     * Возвращает true, если ключ найден, иначе false.
-     */
     public boolean binSearch(int item) {
         Node current = root;
         while (current != null) {
@@ -63,10 +36,6 @@ public class BinarySearchTree {
         return false;
     }
 
-    /**
-     * Вставка нового элемента в BST (листинг 4).
-     * Возвращает 1 — успешно вставлен, 2 — такой элемент уже существует.
-     */
     public int insert(int item) {
         if (root == null) {
             root = new Node(item);
@@ -79,7 +48,7 @@ public class BinarySearchTree {
 
         while (current != null) {
             if (item == current.data) {
-                return 2; // дубликаты в BST не вставляются
+                return 2; // дубликат ключа
             }
             parent = current;
             if (item > current.data) {
@@ -99,15 +68,10 @@ public class BinarySearchTree {
         return 1;
     }
 
-    /**
-     * Удаление узла из BST с разбором всех 3 случаев (листинг 5).
-     * Возвращает true, если узел найден и удален, иначе false.
-     */
     public boolean delete(int item) {
         Node parent = null;
         Node z = root;
 
-        // 1. Поиск удаляемого узла z и его родителя parent
         while (z != null && z.data != item) {
             parent = z;
             if (item > z.data) {
@@ -118,22 +82,19 @@ public class BinarySearchTree {
         }
 
         if (z == null) {
-            return false; // элемент не найден
+            return false;
         }
 
-        // 2. Определяем узел replacement, который встанет на место удаляемого z
         Node replacement;
         if (z.right == null) {
-            // Вариант (a): нет правого поддерева -> заменяем левым
-            replacement = z.left;
+            replacement = z.left; // нет правого потомка
         } else {
             Node y = z.right;
             if (y.left == null) {
-                // Вариант (b): у правого потомка y нет левого сына -> ставим y
-                y.left = z.left;
+                y.left = z.left; // у правого нет левого
                 replacement = y;
             } else {
-                // Вариант (c): ищем наименьший узел x в правом поддереве
+                // преемник справа
                 Node xParent = y;
                 Node x = y.left;
                 while (x.left != null) {
@@ -147,7 +108,6 @@ public class BinarySearchTree {
             }
         }
 
-        // 3. Прикрепляем replacement к родителю удаленного узла (или делаем новым корнем)
         if (parent == null) {
             root = replacement;
         } else if (parent.left == z) {
@@ -160,9 +120,6 @@ public class BinarySearchTree {
         return true;
     }
 
-    /**
-     * Рекурсивный симметричный обход (in-order) всего дерева (листинг 6).
-     */
     public void walk() {
         walkNode(root);
         System.out.println();
@@ -177,9 +134,7 @@ public class BinarySearchTree {
         walkNode(node.right);
     }
 
-    /**
-     * Нерекурсивный обход дерева с использованием явного стека (листинг 8).
-     */
+    // нерекурсивный обход
     public void traverse() {
         Stack<Node> stack = new Stack<>();
         Node current = root;
@@ -199,9 +154,6 @@ public class BinarySearchTree {
         System.out.println();
     }
 
-    /**
-     * Поиск минимального элемента (крайний левый узел, листинг 10).
-     */
     public Integer treeMinimum() {
         if (root == null) {
             return null;
@@ -213,9 +165,6 @@ public class BinarySearchTree {
         return current.data;
     }
 
-    /**
-     * Поиск максимального элемента (крайний правый узел, листинг 10).
-     */
     public Integer treeMaximum() {
         if (root == null) {
             return null;
@@ -227,13 +176,11 @@ public class BinarySearchTree {
         return current.data;
     }
 
-    /**
-     * Проверка, удовлетворяет ли дерево условию бинарного поискового дерева (листинг 11).
-     */
     public boolean isBST() {
         return isBSTUtil(root, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
+    // проверка границ [min, max]
     private boolean isBSTUtil(Node node, int min, int max) {
         if (node == null) {
             return true;
@@ -245,9 +192,7 @@ public class BinarySearchTree {
                 && isBSTUtil(node.right, node.data + 1, max);
     }
 
-    /**
-     * Полное удаление дерева с обнулением ссылок от листьев к корню (листинг 9).
-     */
+    // удаление снизу вверх
     public void destroy() {
         destroyNode(root);
         root = null;
